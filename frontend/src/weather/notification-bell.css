@@ -1,0 +1,7 @@
+
+.weather-bell { position:relative; }
+.weather-bell > span { position:absolute; top:-4px; right:-5px; border-radius:999px; padding:0 .26rem; background:#b8d978; color:#142d22; font-size:.66rem; }
+.weather-notices { display:grid; gap:.75rem; list-style:none; margin:0; padding:0; }
+.weather-notices li { display:grid; gap:.28rem; padding-bottom:.55rem; border-bottom:1px solid var(--line); }
+.weather-notices li p { margin:0; }
+.weather-notices li > div:first-child { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #142d22;
+  --color-leaf: #477a46;
+  --color-lime: #b8d978;
+  --color-cream: #f4f3ea;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-forest);
+}
+
+.account-shell { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
+.account-form-side { display: grid; grid-template-rows: auto 1fr; padding: clamp(1rem, 3.8vw, 3rem); min-width: 0; }
+.account-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.account-home { display: flex; align-items: center; gap: .4rem; font-size: .86rem; font-weight: 620; }
+.account-wrap { width: min(100%, 28rem); margin: auto; padding-block: 2rem; }
+.account-photo { position: sticky; top: 0; height: 100dvh; isolation: isolate; display: flex; align-items: flex-end; padding: clamp(1.5rem, 5vw, 5rem); color: #f8fae8; background: #142d22; overflow: hidden; }
+.account-photo img, .account-photo::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; }
+.account-photo::after { content: ''; z-index: -1; background: linear-gradient(0deg, #10291cef, #10291c13 80%); }
+.account-photo p { letter-spacing: .18em; font-size: .68rem; font-weight: 700; margin-bottom: .9rem; }
+.account-photo strong { font: 400 clamp(2.4rem, 6vw, 6rem)/.98 Georgia,serif; letter-spacing: -.06em; }
+.account-photo em { color: var(--color-lime); }
+@media (max-width: 740px) {
+  .account-shell { grid-template-columns: minmax(0,1fr); }
+  .account-photo { display: none; }
+  .account-card { align-self: center; }
+}
+.brand { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.2rem .15rem; font: 1.7rem Georgia, serif; }
+.brand svg { color: var(--color-leaf); }
+.account-card { display: grid; gap: 1.05rem; }
+.account-card h1 { font: 400 clamp(2.3rem,5vw,4.15rem)/1.03 Georgia, serif; letter-spacing: -.06em; overflow-wrap: anywhere; }
+.account-card h2 { font-weight: 650; }
+.account-card form { display: grid; gap: 1rem; }
+.account-card label { display: block; font-size: .92rem; font-weight: 600; }
+.account-card input { display: block; margin-top: .35rem; width: 100%; color: var(--color-forest); background: #fff; border: 1px solid #a9b7a7; border-radius: .35rem; min-height: 46px; padding: .65rem .8rem; font: inherit; }
+.account-card :focus-visible, .brand:focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
+.account-card a, .account-card nav button { color: #315b32; text-decoration: underline; text-underline-offset: .2em; }
+.account-card button { cursor: pointer; }
+.account-card .primary { background: var(--color-forest); color: var(--color-cream); padding: .8rem 1rem; border-radius: .5rem; font-weight: 650; }
+.account-card button:disabled { opacity: .65; cursor: wait; }
+.password-field { position: relative; }
+.password-field input { padding-right: 3rem; }
+.password-field button { position: absolute; right: .2rem; top: 0; bottom: 0; padding: 0 .7rem; }
+.account-card nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.account-card [role=alert] { color: #832d23; }
+.account-card .error { padding: .65rem .75rem; border-left: 2px solid #a44437; background: #f8eae4; }
+@media (max-width: 740px) { .account-card input, .ws-field input { font-size: 1rem; } }
+
