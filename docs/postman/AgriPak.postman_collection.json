@@ -1,0 +1,4885 @@
+{
+  "info": {
+    "name": "AgriPak REST API",
+    "description": "Verified NestJS routes with sanitized examples. Import the local environment and send individual requests. Mutation, provider and weather requests are disabled by default.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "fixture_base_url",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "allow_fixture_mutations",
+      "value": "false",
+      "type": "string"
+    },
+    {
+      "key": "activity_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "applicant_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "conversation_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "crop_cycle_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "crop_type_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "equipment_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "farm_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "field_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "inventory_item_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notification_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "request_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "season_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "worker_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Public diagnostics",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Public.\n\nExpected example — HTTP 200.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/health",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"application\": \"AgriPak\",\n  \"status\": \"operational\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"application\"); pm.expect(body).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Readiness",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ready",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ready"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Public.\n\nExpected example — HTTP 200.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/ready",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "ready"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"application\": \"AgriPak\",\n  \"status\": \"ready\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"application\"); pm.expect(body).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication and profile",
+      "item": [
+        {
+          "name": "Current profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Confirmed, verified bearer. The approval status is visible here even when farm access is blocked.\n\nExpected example — HTTP 200.\n\nProfile initialization can run on first access."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"displayName\": \"Fixture operator\",\n  \"email\": \"operator@example.invalid\",\n  \"status\": \"approved\",\n  \"owner\": false,\n  \"managed\": true,\n  \"signInRequired\": false\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"displayName\"); pm.expect(body).to.have.property(\"email\"); pm.expect(body).to.have.property(\"status\"); pm.expect(body).to.have.property(\"owner\"); pm.expect(body).to.have.property(\"managed\"); pm.expect(body).to.have.property(\"signInRequired\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing bearer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — No bearer in this negative probe.\n\nExpected example — HTTP 401.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Unauthorized\",\n  \"statusCode\": 401\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"message\"); pm.expect(body).to.have.property(\"statusCode\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid bearer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer synthetic-invalid"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Synthetic invalid bearer in this negative probe.\n\nExpected example — HTTP 401.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Unauthorized\",\n  \"statusCode\": 401\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"message\"); pm.expect(body).to.have.property(\"statusCode\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Farms",
+      "item": [
+        {
+          "name": "List my farms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Approved bearer session.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Fixture farm\",\n    \"district\": \"Multan\",\n    \"province\": \"Punjab\",\n    \"role\": \"owner\",\n    \"fieldCount\": 1\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get farm",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Fixture farm\",\n  \"district\": \"Multan\",\n  \"province\": \"Punjab\",\n  \"role\": \"owner\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"name\"); pm.expect(body).to.have.property(\"district\"); pm.expect(body).to.have.property(\"province\"); pm.expect(body).to.have.property(\"role\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fields and Farm Vision",
+      "item": [
+        {
+          "name": "List fields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/fields",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "fields"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/fields",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "fields"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"farmId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Fixture field\",\n    \"areaHa\": 2,\n    \"soilNotes\": null,\n    \"boundary\": null\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read field",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/fields/{{field_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "fields",
+                "{{field_id}}"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/fields/{{field_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "fields",
+                    "{{field_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"farmId\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Fixture field\",\n  \"areaHa\": 2,\n  \"soilNotes\": null,\n  \"boundary\": null\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"farmId\"); pm.expect(body).to.have.property(\"name\"); pm.expect(body).to.have.property(\"areaHa\"); pm.expect(body).to.have.property(\"soilNotes\"); pm.expect(body).to.have.property(\"boundary\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Nearby registration claims",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/field-occupancy?west=73.0&south=32.0&east=73.05&north=32.05",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "field-occupancy"
+              ],
+              "query": [
+                {
+                  "key": "west",
+                  "value": "73.0",
+                  "description": "Minimum longitude",
+                  "disabled": false
+                },
+                {
+                  "key": "south",
+                  "value": "32.0",
+                  "description": "Minimum latitude",
+                  "disabled": false
+                },
+                {
+                  "key": "east",
+                  "value": "73.05",
+                  "description": "Maximum longitude",
+                  "disabled": false
+                },
+                {
+                  "key": "north",
+                  "value": "32.05",
+                  "description": "Maximum latitude",
+                  "disabled": false
+                },
+                {
+                  "key": "farmId",
+                  "value": "{{farm_id}}",
+                  "description": "Optional selected farm",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Approved bearer session.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/field-occupancy?west=73.0&south=32.0&east=73.05&north=32.05",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "field-occupancy"
+                  ],
+                  "query": [
+                    {
+                      "key": "west",
+                      "value": "73.0",
+                      "description": "Minimum longitude",
+                      "disabled": false
+                    },
+                    {
+                      "key": "south",
+                      "value": "32.0",
+                      "description": "Minimum latitude",
+                      "disabled": false
+                    },
+                    {
+                      "key": "east",
+                      "value": "73.05",
+                      "description": "Maximum longitude",
+                      "disabled": false
+                    },
+                    {
+                      "key": "north",
+                      "value": "32.05",
+                      "description": "Maximum latitude",
+                      "disabled": false
+                    },
+                    {
+                      "key": "farmId",
+                      "value": "{{farm_id}}",
+                      "description": "Optional selected farm",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"truncated\": false,\n  \"claims\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"truncated\"); pm.expect(body).to.have.property(\"claims\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preview boundary overlap",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/occupancy-check",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "occupancy-check"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 201.\n\nThis preview does not save the polygon.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"boundary\": {\n    \"type\": \"Polygon\",\n    \"coordinates\": [\n      [\n        [\n          73,\n          32\n        ],\n        [\n          73.001,\n          32\n        ],\n        [\n          73.001,\n          32.001\n        ],\n        [\n          73,\n          32.001\n        ],\n        [\n          73,\n          32\n        ]\n      ]\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/occupancy-check",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "occupancy-check"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"boundary\": {\n    \"type\": \"Polygon\",\n    \"coordinates\": [\n      [\n        [\n          73,\n          32\n        ],\n        [\n          73.001,\n          32\n        ],\n        [\n          73.001,\n          32.001\n        ],\n        [\n          73,\n          32.001\n        ],\n        [\n          73,\n          32\n        ]\n      ]\n    ]\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"conflicts\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"conflicts\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Crop planning",
+      "item": [
+        {
+          "name": "List crop types, seasons and cycles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/crops",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "crops"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/crops",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "crops"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"cropTypes\": [],\n  \"seasons\": [],\n  \"cycles\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"cropTypes\"); pm.expect(body).to.have.property(\"seasons\"); pm.expect(body).to.have.property(\"cycles\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Activity Scheduler",
+      "item": [
+        {
+          "name": "List activities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/activities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "activities"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Owner, manager, worker or supervisor with current scope. Worker task access follows assignments. Supervisor access is limited to assigned fields.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/activities",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "activities"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Resource Requests",
+      "item": [
+        {
+          "name": "List requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/requests",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "requests"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Owner, manager, accountant, worker or supervisor. Worker and supervisor lists are limited to their own requests, with field scope for supervisors.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/requests",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "requests"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read request catalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/requests/catalog",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "requests",
+                "catalog"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Owner, manager, worker or supervisor with current scope. Worker task access follows assignments. Supervisor access is limited to assigned fields.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/requests/catalog",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "requests",
+                    "catalog"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"equipment\": [],\n  \"supplies\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"equipment\"); pm.expect(body).to.have.property(\"supplies\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Equipment",
+      "item": [
+        {
+          "name": "List equipment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/resources/equipment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "resources",
+                "equipment"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/resources/equipment",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "resources",
+                    "equipment"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"records\": [],\n  \"bookings\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"records\"); pm.expect(body).to.have.property(\"bookings\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Workforce",
+      "item": [
+        {
+          "name": "List workforce records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/resources/workforce",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "resources",
+                "workforce"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/resources/workforce",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "resources",
+                    "workforce"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"records\": [],\n  \"bookings\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"records\"); pm.expect(body).to.have.property(\"bookings\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "List inventory and movements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/resources/inventory",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "resources",
+                "inventory"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/resources/inventory",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "resources",
+                    "inventory"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"records\": [],\n  \"movements\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"records\"); pm.expect(body).to.have.property(\"movements\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Harvest and Finances",
+      "item": [
+        {
+          "name": "List harvest records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/harvests",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "harvests"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200.\n\nSales details are role restricted."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/harvests",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "harvests"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read farm finances",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/farms/{{farm_id}}/finances?",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "farms",
+                "{{farm_id}}",
+                "finances"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2030-01-01",
+                  "description": "Optional start date",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2030-12-31",
+                  "description": "Optional inclusive end date",
+                  "disabled": true
+                },
+                {
+                  "key": "fieldId",
+                  "value": "{{field_id}}",
+                  "description": "Optional field filter",
+                  "disabled": true
+                },
+                {
+                  "key": "seasonId",
+                  "value": "{{season_id}}",
+                  "description": "Optional season filter",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Owner or accountant on the farm.\n\nExpected example — HTTP 200.\n\nExample shows selected response fields."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/farms/{{farm_id}}/finances?",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "finances"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2030-01-01",
+                      "description": "Optional start date",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "2030-12-31",
+                      "description": "Optional inclusive end date",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fieldId",
+                      "value": "{{field_id}}",
+                      "description": "Optional field filter",
+                      "disabled": true
+                    },
+                    {
+                      "key": "seasonId",
+                      "value": "{{season_id}}",
+                      "description": "Optional season filter",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"rows\": [],\n  \"loans\": [],\n  \"budgets\": [],\n  \"requests\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"rows\"); pm.expect(body).to.have.property(\"loans\"); pm.expect(body).to.have.property(\"budgets\"); pm.expect(body).to.have.property(\"requests\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Weather and Notifications",
+      "item": [
+        {
+          "name": "List my notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Approved bearer session.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/notifications",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "notifications"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"entries\": [],\n  \"unread\": 0\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"entries\"); pm.expect(body).to.have.property(\"unread\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Copilot and Crop Intelligence",
+      "item": [
+        {
+          "name": "List my conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/copilot/conversations?",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "copilot",
+                "conversations"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "wheat",
+                  "description": "Optional conversation search",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Conversation owner with current permission for the saved scope.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/copilot/conversations?",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "copilot",
+                    "conversations"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "wheat",
+                      "description": "Optional conversation search",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read crop analysis options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/copilot/crop/{{farm_id}}/options",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "copilot",
+                "crop",
+                "{{farm_id}}",
+                "options"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/copilot/crop/{{farm_id}}/options",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "copilot",
+                    "crop",
+                    "{{farm_id}}",
+                    "options"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"fields\": [],\n  \"cycles\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"fields\"); pm.expect(body).to.have.property(\"cycles\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read disease history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/copilot/crop/{{farm_id}}/disease",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "copilot",
+                "crop",
+                "{{farm_id}}",
+                "disease"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/copilot/crop/{{farm_id}}/disease",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "copilot",
+                    "crop",
+                    "{{farm_id}}",
+                    "disease"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read yield history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/copilot/crop/{{farm_id}}/yield",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "copilot",
+                "crop",
+                "{{farm_id}}",
+                "yield"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/copilot/crop/{{farm_id}}/yield",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "copilot",
+                    "crop",
+                    "{{farm_id}}",
+                    "yield"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Team Management",
+      "item": [
+        {
+          "name": "Read the team review queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/team",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "team"
+              ]
+            },
+            "description": "Read request. Select a single request and use an authorized local session where required.\n\nAccess — Permanent owner.\n\nExpected example — HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Sanitized example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/team",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "team"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accounts\": [],\n  \"fields\": [],\n  \"audit\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"accounts\"); pm.expect(body).to.have.property(\"fields\"); pm.expect(body).to.have.property(\"audit\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Disposable environment only",
+      "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.",
+      "item": [
+        {
+          "name": "Authentication and profile",
+          "item": [
+            {
+              "name": "[Fixture only] Edit display name",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/auth/profile",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "profile"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Approved bearer session.\n\nExpected example — HTTP 200.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"displayName\": \"Fixture operator\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/auth/profile",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "auth",
+                        "profile"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"displayName\": \"Fixture operator\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"displayName\": \"Fixture operator\",\n  \"email\": \"operator@example.invalid\",\n  \"status\": \"approved\",\n  \"owner\": false,\n  \"managed\": true,\n  \"signInRequired\": false\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"displayName\"); pm.expect(body).to.have.property(\"email\"); pm.expect(body).to.have.property(\"status\"); pm.expect(body).to.have.property(\"owner\"); pm.expect(body).to.have.property(\"managed\"); pm.expect(body).to.have.property(\"signInRequired\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Farms",
+          "item": [
+            {
+              "name": "[Fixture only] Create farm",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Permanent owner.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fixture farm\",\n  \"district\": \"Multan\",\n  \"province\": \"Punjab\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Fixture farm\",\n  \"district\": \"Multan\",\n  \"province\": \"Punjab\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Fixture farm\",\n  \"district\": \"Multan\",\n  \"province\": \"Punjab\",\n  \"role\": \"owner\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"name\"); pm.expect(body).to.have.property(\"district\"); pm.expect(body).to.have.property(\"province\"); pm.expect(body).to.have.property(\"role\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Delete disposable farm",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Farm owner. Linked records can block deletion with HTTP 409.\n\nExpected example — HTTP 204."
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}"
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "header": [],
+                  "body": ""
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 204\", () => pm.response.to.have.status(204));",
+                      "pm.test(\"No response body\", () => pm.expect(pm.response.text()).to.equal(\"\"));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fields and Farm Vision",
+          "item": [
+            {
+              "name": "[Fixture only] Create field with area",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/fields",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "fields"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fixture field\",\n  \"areaHa\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/fields",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "fields"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Fixture field\",\n  \"areaHa\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"farmId\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Fixture field\",\n  \"areaHa\": 2,\n  \"soilNotes\": null,\n  \"boundary\": null\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"farmId\"); pm.expect(body).to.have.property(\"name\"); pm.expect(body).to.have.property(\"areaHa\"); pm.expect(body).to.have.property(\"soilNotes\"); pm.expect(body).to.have.property(\"boundary\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Edit a field",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/fields/{{field_id}}",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "fields",
+                    "{{field_id}}"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 200.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"soilNotes\": \"Fixture loam\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/fields/{{field_id}}",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "fields",
+                        "{{field_id}}"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"soilNotes\": \"Fixture loam\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"farmId\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Fixture field\",\n  \"areaHa\": 2,\n  \"soilNotes\": \"Fixture loam\",\n  \"boundary\": null\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"farmId\"); pm.expect(body).to.have.property(\"name\"); pm.expect(body).to.have.property(\"areaHa\"); pm.expect(body).to.have.property(\"soilNotes\"); pm.expect(body).to.have.property(\"boundary\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Delete disposable field",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/fields/{{field_id}}",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "fields",
+                    "{{field_id}}"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 204."
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/fields/{{field_id}}",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "fields",
+                        "{{field_id}}"
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "header": [],
+                  "body": ""
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 204\", () => pm.response.to.have.status(204));",
+                      "pm.test(\"No response body\", () => pm.expect(pm.response.text()).to.equal(\"\"));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Crop planning",
+          "item": [
+            {
+              "name": "[Fixture only] Create crop type",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/crop-types",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "crop-types"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fixture wheat\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/crop-types",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "crop-types"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Fixture wheat\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"code\": \"A1-0100\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"code\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Create growing season",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/seasons",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "seasons"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fixture Rabi\",\n  \"kind\": \"rabi\",\n  \"startsOn\": \"2030-01-01\",\n  \"endsOn\": \"2030-05-31\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/seasons",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "seasons"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Fixture Rabi\",\n  \"kind\": \"rabi\",\n  \"startsOn\": \"2030-01-01\",\n  \"endsOn\": \"2030-05-31\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Replace crop cycle",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/crop-cycles/{{crop_cycle_id}}",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "crop-cycles",
+                    "{{crop_cycle_id}}"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 200.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fieldId\": \"{{field_id}}\",\n  \"seasonId\": \"{{season_id}}\",\n  \"cropTypeId\": \"{{crop_type_id}}\",\n  \"startsOn\": \"2030-01-01\",\n  \"endsOn\": \"2030-05-01\",\n  \"stage\": \"planned\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/crop-cycles/{{crop_cycle_id}}",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "crop-cycles",
+                        "{{crop_cycle_id}}"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"fieldId\": \"{{field_id}}\",\n  \"seasonId\": \"{{season_id}}\",\n  \"cropTypeId\": \"{{crop_type_id}}\",\n  \"startsOn\": \"2030-01-01\",\n  \"endsOn\": \"2030-05-01\",\n  \"stage\": \"planned\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Activity Scheduler",
+          "item": [
+            {
+              "name": "[Fixture only] Schedule irrigation",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/activities",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "activities"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fieldId\": \"{{field_id}}\",\n  \"kind\": \"irrigation\",\n  \"status\": \"planned\",\n  \"startsAt\": \"2030-01-03T08:00:00Z\",\n  \"endsAt\": \"2030-01-03T09:00:00Z\",\n  \"quantity\": 20,\n  \"unit\": \"L\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/activities",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "activities"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"fieldId\": \"{{field_id}}\",\n  \"kind\": \"irrigation\",\n  \"status\": \"planned\",\n  \"startsAt\": \"2030-01-03T08:00:00Z\",\n  \"endsAt\": \"2030-01-03T09:00:00Z\",\n  \"quantity\": 20,\n  \"unit\": \"L\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Mark activity complete",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/activities/{{activity_id}}/progress",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "activities",
+                    "{{activity_id}}",
+                    "progress"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner, manager or assigned supervisor.\n\nExpected example — HTTP 200.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"completed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/activities/{{activity_id}}/progress",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "activities",
+                        "{{activity_id}}",
+                        "progress"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"status\": \"completed\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Resource Requests",
+          "item": [
+            {
+              "name": "[Fixture only] Create a draft request",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/requests",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "requests"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner, manager, worker or supervisor with current scope. Worker task access follows assignments. Supervisor access is limited to assigned fields.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Fixture supplies\",\n  \"description\": \"Disposable request\",\n  \"requestedOn\": \"2030-01-01\",\n  \"startsAt\": \"2030-01-03T08:00:00Z\",\n  \"endsAt\": \"2030-01-03T09:00:00Z\",\n  \"priority\": \"normal\",\n  \"fieldId\": \"{{field_id}}\",\n  \"items\": [\n    {\n      \"kind\": \"supplies\",\n      \"name\": \"Fixture seed\",\n      \"category\": \"seed\",\n      \"itemId\": \"{{inventory_item_id}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/requests",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "requests"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"Fixture supplies\",\n  \"description\": \"Disposable request\",\n  \"requestedOn\": \"2030-01-01\",\n  \"startsAt\": \"2030-01-03T08:00:00Z\",\n  \"endsAt\": \"2030-01-03T09:00:00Z\",\n  \"priority\": \"normal\",\n  \"fieldId\": \"{{field_id}}\",\n  \"items\": [\n    {\n      \"kind\": \"supplies\",\n      \"name\": \"Fixture seed\",\n      \"category\": \"seed\",\n      \"itemId\": \"{{inventory_item_id}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"code\": \"REQ-0100\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"code\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Approve a submitted request",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/requests/{{request_id}}/actions",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "requests",
+                    "{{request_id}}",
+                    "actions"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Farm owner. Every requested item requires an estimate before approval.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"action\": \"approve\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/requests/{{request_id}}/actions",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "requests",
+                        "{{request_id}}",
+                        "actions"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"approve\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"approved\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"status\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Equipment",
+          "item": [
+            {
+              "name": "[Fixture only] Replace equipment record",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/resources/equipment/{{equipment_id}}",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "resources",
+                    "equipment",
+                    "{{equipment_id}}"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 200.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fixture tractor\",\n  \"machineryType\": \"Tractor\",\n  \"condition\": \"good\",\n  \"maintenance\": \"clear\",\n  \"active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/resources/equipment/{{equipment_id}}",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "resources",
+                        "equipment",
+                        "{{equipment_id}}"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Fixture tractor\",\n  \"machineryType\": \"Tractor\",\n  \"condition\": \"good\",\n  \"maintenance\": \"clear\",\n  \"active\": true\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"code\": \"EQ-100\",\n  \"name\": \"Fixture tractor\",\n  \"active\": true,\n  \"machineryType\": \"Tractor\",\n  \"condition\": \"good\",\n  \"maintenance\": \"clear\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"code\"); pm.expect(body).to.have.property(\"name\"); pm.expect(body).to.have.property(\"active\"); pm.expect(body).to.have.property(\"machineryType\"); pm.expect(body).to.have.property(\"condition\"); pm.expect(body).to.have.property(\"maintenance\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Workforce",
+          "item": [
+            {
+              "name": "[Fixture only] Assign worker",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/resources/workforce/bookings",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "resources",
+                    "workforce",
+                    "bookings"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"resourceId\": \"{{worker_id}}\",\n  \"fieldId\": \"{{field_id}}\",\n  \"startsAt\": \"2030-01-03T08:00:00Z\",\n  \"endsAt\": \"2030-01-03T09:00:00Z\",\n  \"status\": \"planned\",\n  \"duty\": \"Inspect irrigation\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/resources/workforce/bookings",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "resources",
+                        "workforce",
+                        "bookings"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"resourceId\": \"{{worker_id}}\",\n  \"fieldId\": \"{{field_id}}\",\n  \"startsAt\": \"2030-01-03T08:00:00Z\",\n  \"endsAt\": \"2030-01-03T09:00:00Z\",\n  \"status\": \"planned\",\n  \"duty\": \"Inspect irrigation\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Inventory",
+          "item": [
+            {
+              "name": "[Fixture only] Record stock receipt",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/resources/inventory/movements",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "resources",
+                    "inventory",
+                    "movements"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or farm manager on the farm.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"itemId\": \"{{inventory_item_id}}\",\n  \"requestId\": \"{{$guid}}\",\n  \"direction\": \"in\",\n  \"quantity\": 2,\n  \"unitCost\": 100,\n  \"occurredAt\": \"2030-01-03T08:00:00Z\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/resources/inventory/movements",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "resources",
+                        "inventory",
+                        "movements"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"itemId\": \"{{inventory_item_id}}\",\n  \"requestId\": \"{{$guid}}\",\n  \"direction\": \"in\",\n  \"quantity\": 2,\n  \"unitCost\": 100,\n  \"occurredAt\": \"2030-01-03T08:00:00Z\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Harvest and Finances",
+          "item": [
+            {
+              "name": "[Fixture only] Record harvest",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/harvests",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "harvests"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner, manager or assigned field supervisor on the farm.\n\nExpected example — HTTP 201.\n\nChoose a date allowed by the fixture crop cycle and server clock.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cycleId\": \"{{crop_cycle_id}}\",\n  \"date\": \"2030-05-01\",\n  \"quantity\": 100,\n  \"unit\": \"kg\",\n  \"loss\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/harvests",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "harvests"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"cycleId\": \"{{crop_cycle_id}}\",\n  \"date\": \"2030-05-01\",\n  \"quantity\": 100,\n  \"unit\": \"kg\",\n  \"loss\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Record financial transaction",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/finances/transactions",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "finances",
+                    "transactions"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner or accountant on the farm.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"date\": \"2030-01-01\",\n  \"amount\": 100,\n  \"category\": \"Fuel\",\n  \"direction\": \"expense\",\n  \"payment\": \"paid\",\n  \"description\": \"Fixture entry\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/finances/transactions",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "finances",
+                        "transactions"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"date\": \"2030-01-01\",\n  \"amount\": 100,\n  \"category\": \"Fuel\",\n  \"direction\": \"expense\",\n  \"payment\": \"paid\",\n  \"description\": \"Fixture entry\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Weather and Notifications",
+          "item": [
+            {
+              "name": "[Fixture only] Get farm weather",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/farms/{{farm_id}}/weather?",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "farms",
+                    "{{farm_id}}",
+                    "weather"
+                  ],
+                  "query": [
+                    {
+                      "key": "field",
+                      "value": "{{field_id}}",
+                      "description": "Optional field UUID for the location",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Farm member. Supervisors may access assigned fields only.\n\nExpected example — HTTP 200.\n\nWeather can call providers, update the cache and create notifications. The example is the missing-location shape with default thresholds."
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/farms/{{farm_id}}/weather?",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "farms",
+                        "{{farm_id}}",
+                        "weather"
+                      ],
+                      "query": [
+                        {
+                          "key": "field",
+                          "value": "{{field_id}}",
+                          "description": "Optional field UUID for the location",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"site\": {\n    \"farmId\": \"00000000-0000-4000-8000-000000000001\",\n    \"farmName\": \"Fixture farm\",\n    \"district\": \"Multan\",\n    \"province\": \"Punjab\"\n  },\n  \"weather\": null,\n  \"thresholds\": {\n    \"rain\": 60,\n    \"wind\": 25,\n    \"dry\": 0.15,\n    \"frost\": 2,\n    \"heat\": 38\n  },\n  \"alerts\": []\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"site\"); pm.expect(body).to.have.property(\"weather\"); pm.expect(body).to.have.property(\"thresholds\"); pm.expect(body).to.have.property(\"alerts\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Mark notification read",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/notifications/{{notification_id}}",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "notifications",
+                    "{{notification_id}}"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Authorized recipient.\n\nExpected example — HTTP 200.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"read\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/notifications/{{notification_id}}",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "notifications",
+                        "{{notification_id}}"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"read\": true\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Copilot and Crop Intelligence",
+          "item": [
+            {
+              "name": "[Fixture only] Create a conversation",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/copilot/conversations",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "copilot",
+                    "conversations"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Approved session. Farm scope, when supplied, must be authorized.\n\nExpected example — HTTP 201.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"farmId\": \"{{farm_id}}\",\n  \"page\": \"ai\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/copilot/conversations",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "copilot",
+                        "conversations"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"farmId\": \"{{farm_id}}\",\n  \"page\": \"ai\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"farmId\": \"00000000-0000-4000-8000-000000000001\",\n  \"page\": \"ai\",\n  \"title\": \"New conversation\",\n  \"updatedAt\": \"2030-01-01T00:00:00.000Z\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"farmId\"); pm.expect(body).to.have.property(\"page\"); pm.expect(body).to.have.property(\"title\"); pm.expect(body).to.have.property(\"updatedAt\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Stream a text answer",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/x-ndjson"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/copilot/conversations/{{conversation_id}}/stream",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "copilot",
+                    "conversations",
+                    "{{conversation_id}}",
+                    "stream"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Conversation owner. Stored and selected farm scopes and tool permissions are checked.\n\nExpected example — HTTP 200.\n\nUse a mocked provider fixture. An HTTP 200 stream can still end with an error event.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"How should I monitor wheat irrigation?\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/x-ndjson"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/copilot/conversations/{{conversation_id}}/stream",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "copilot",
+                        "conversations",
+                        "{{conversation_id}}",
+                        "stream"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"text\": \"How should I monitor wheat irrigation?\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/x-ndjson; charset=utf-8"
+                    }
+                  ],
+                  "body": "{\"type\":\"delta\",\"text\":\"Check soil moisture.\"}\n{\"type\":\"done\"}\n"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"NDJSON response\", () => { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/x-ndjson\"); const events = pm.response.text().trim().split(\"\\n\").map(JSON.parse); pm.expect(events.at(-1).type).to.equal(\"done\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Submit crop photographs",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/copilot/crop/{{farm_id}}/disease",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "copilot",
+                    "crop",
+                    "{{farm_id}}",
+                    "disease"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner, manager or assigned field supervisor on the farm.\n\nExpected example — HTTP 201.\n\nExample shows selected response fields. Attach one to three local JPEG, PNG or WebP files, each up to 4 MB. Use a mocked provider fixture.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "fieldId",
+                      "value": "{{field_id}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "cycleId",
+                      "value": "{{crop_cycle_id}}",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "images",
+                      "type": "file",
+                      "src": []
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/copilot/crop/{{farm_id}}/disease",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "copilot",
+                        "crop",
+                        "{{farm_id}}",
+                        "disease"
+                      ]
+                    },
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "fieldId",
+                          "value": "{{field_id}}",
+                          "type": "text"
+                        },
+                        {
+                          "key": "cycleId",
+                          "value": "{{crop_cycle_id}}",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "images",
+                          "type": "file",
+                          "src": []
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"model\": \"fixture-vision\",\n  \"assessment\": {\n    \"status\": \"healthy\",\n    \"crop\": \"Wheat\",\n    \"severity\": \"none_visible\"\n  }\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"id\"); pm.expect(body).to.have.property(\"model\"); pm.expect(body).to.have.property(\"assessment\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[Fixture only] Estimate yield for a crop cycle",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/copilot/crop/{{farm_id}}/yield",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "copilot",
+                    "crop",
+                    "{{farm_id}}",
+                    "yield"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Owner, manager or assigned field supervisor on the farm.\n\nExpected example — HTTP 201.\n\nAn adequate estimate can be saved. Weather may be requested for forecast context. Run only against fixtures.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fieldId\": \"{{field_id}}\",\n  \"cycleId\": \"{{crop_cycle_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/copilot/crop/{{farm_id}}/yield",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "copilot",
+                        "crop",
+                        "{{farm_id}}",
+                        "yield"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"fieldId\": \"{{field_id}}\",\n  \"cycleId\": \"{{crop_cycle_id}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"status\": \"insufficient\",\n  \"sampleCount\": 0,\n  \"message\": \"At least two comparable completed harvest cycles are needed. Enter an explicit yield per acre to calculate a user-assumption scenario.\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"status\"); pm.expect(body).to.have.property(\"sampleCount\"); pm.expect(body).to.have.property(\"message\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Team Management",
+          "item": [
+            {
+              "name": "[Fixture only] Approve a fixture applicant",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{fixture_base_url}}/team/{{applicant_id}}/decision",
+                  "host": [
+                    "{{fixture_base_url}}"
+                  ],
+                  "path": [
+                    "team",
+                    "{{applicant_id}}",
+                    "decision"
+                  ]
+                },
+                "description": "Fixture only. Use a disposable service and records. Do not run against the working AgriPak database or send real provider requests.\n\nAccess — Permanent owner.\n\nExpected example — HTTP 201.\n\nSupervisor approvals require scoped field IDs. Approval can queue an email.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"action\": \"approve\",\n  \"role\": \"manager\",\n  \"farmIds\": [\n    \"{{farm_id}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "Sanitized example",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{fixture_base_url}}/team/{{applicant_id}}/decision",
+                      "host": [
+                        "{{fixture_base_url}}"
+                      ],
+                      "path": [
+                        "team",
+                        "{{applicant_id}}",
+                        "decision"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"approve\",\n  \"role\": \"manager\",\n  \"farmIds\": [\n    \"{{farm_id}}\"\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"status\": \"approved\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.environment.get(\"allow_fixture_mutations\") !== \"true\") {",
+                      "  console.warn(\"Skipped. Enable the fixture flag only in a disposable test environment.\");",
+                      "  pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+                      "pm.test(\"JSON response fields\", () => { const body = pm.response.json(); pm.expect(body).to.have.property(\"status\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

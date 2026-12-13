@@ -159,6 +159,11 @@
 - Added AgriPak CI for pushes and pull requests on `main` and manual runs. The clean local install, both production builds, 201 isolated tests and artifact check passed.
 - GitHub confirmed the first hosted run passed and produced both production artifacts. The repository remains private, GitHub Pages stays disabled, and deployment is deferred. [GitHub Actions run](https://github.com/ahmedrathore1230/AgriPak/actions/runs/49137732343) [CI and delivery guide](CI_CD_GUIDE.md)
 
+## Phase 11.2.4 · REST API documentation and Postman
+
+- Documented 86 NestJS API operations and exported a 51-request Postman collection with a local environment template. Added safeguards for disposable-only mutation and provider requests. [API documentation](API_DOCUMENTATION.md) [Postman guide](postman/README.md)
+- Swagger UI and the OpenAPI export returned HTTP 200. The Postman schema and environment validation passed. Newman passed both public requests, and all 49 targeted isolated tests passed. [API test evidence](API_TEST_RESULTS.md)
+
 ## Pending phases
 
 - Analytics and production deployment.
