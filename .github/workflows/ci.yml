@@ -1,0 +1,103 @@
+name: AgriPak CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js and npm cache
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.12.0'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build backend
+        id: backend
+        run: npm run build -w backend
+
+      - name: Run isolated backend tests
+        id: tests
+        run: >-
+          node --test backend/test/authorization.test.mjs backend/test/team-owner-privacy.test.mjs
+          backend/test/planning.test.mjs backend/test/resources.test.mjs backend/test/weather.test.mjs
+          backend/test/copilot.test.mjs backend/test/grounding.test.mjs backend/test/business-scenario.test.mjs
+          backend/test/crop-intelligence.test.mjs backend/test/copilot-evaluation.test.mjs
+
+      - name: Build frontend
+        id: frontend
+        run: npm run build -w frontend
+
+      - name: Check build outputs for sensitive files
+        shell: bash
+        run: |
+          unexpected=$(find frontend/dist backend/dist backend/database -type f \( -iname '.env*' -o -iname '*.har' -o -iname '*.dump' -o -iname 'storageState*.json' \) -print -quit)
+          if [[ -n "$unexpected" ]]; then
+            echo "::error::Unexpected private file type in build output"
+            exit 1
+          fi
+          pattern='-----BEGIN (RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----|AIza[A-Za-z0-9_-]{30,}|sb_secret_[A-Za-z0-9_-]{15,}|re_[A-Za-z0-9_-]{22,}|gh[pousr]_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}'
+          if grep -rIqE --exclude='*.map' -- "$pattern" frontend/dist backend/dist backend/database; then
+            echo "::error::Credential signature found in build output"
+            exit 1
+          else
+            status=$?
+            if [[ $status -ne 1 ]]; then exit "$status"; fi
+          fi
+
+      - name: Upload frontend production build
+        id: frontend_artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agripak-frontend
+          path: |
+            frontend/dist/index.html
+            frontend/dist/assets/
+          include-hidden-files: false
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload backend production build
+        id: backend_artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agripak-backend
+          path: |
+            backend/dist/**/*.js
+            backend/database/*.sql
+          include-hidden-files: false
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Summarize verification
+        if: always()
+        env:
+          BACKEND: ${{ steps.backend.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          FRONTEND: ${{ steps.frontend.outcome }}
+          BACKEND_ARTIFACT: ${{ steps.backend_artifact.outcome }}
+          FRONTEND_ARTIFACT: ${{ steps.frontend_artifact.outcome }}
+        run: |
+          printf '## AgriPak CI\n\n' >> "$GITHUB_STEP_SUMMARY"
+          printf -- '- Backend build: %s\n- Isolated tests: %s\n- Frontend build: %s\n- Backend artifact: %s\n- Frontend artifact: %s\n' \
+            "$BACKEND" "$TESTS" "$FRONTEND" "$BACKEND_ARTIFACT" "$FRONTEND_ARTIFACT" >> "$GITHUB_STEP_SUMMARY"
